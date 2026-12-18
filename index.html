@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hifza Aulia — CV &amp; Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; scroll-behavior: smooth; }
+    body { background-color: #f1f5f9; color: #1e293b; line-height: 1.55; }
+
+    /* Navigasi Atas */
+    nav { background: #0f172a; padding: 12px 20px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #1e293b; }
+    nav .nav-inner { max-width: 820px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    nav .brand { color: #ffffff; font-weight: 700; font-size: 1rem; text-decoration: none; }
+    nav .nav-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    nav .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+    nav .nav-links a:hover { color: #ffffff; }
+
+    .cv-sheet { max-width: 820px; margin: 24px auto; background: #ffffff; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1); border-radius: 6px; overflow: hidden; }
+    .cv-header { background: #0f172a; color: #ffffff; padding: 36px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .cv-photo { width: 155px; height: 155px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 4px solid #ffffff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); flex-shrink: 0; transition: transform 0.2s; display: block; }
+    .cv-photo:hover { transform: scale(1.04); }
+    .header-info { flex: 1; min-width: 220px; }
+    .header-info h1 { font-size: 2rem; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .header-info .role { font-size: 1rem; color: #93c5fd; font-weight: 500; margin-bottom: 12px; }
+    .contact-list { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.88rem; color: #e2e8f0; }
+    .contact-list a { color: #e2e8f0; text-decoration: none; border-bottom: 1px dotted #94a3b8; }
+    .contact-list a:hover { color: #ffffff; }
+
+    .cv-actions { padding: 12px 36px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; }
+    .btn { background: #0f172a; color: #ffffff; border: none; padding: 8px 16px; border-radius: 4px; font-size: 0.85rem; cursor: pointer; text-decoration: none; font-weight: 500; }
+    .btn:hover { background: #1e3a8a; }
+    .btn-wa { background: #16a34a; width: 100%; padding: 12px; font-size: 0.95rem; font-weight: 600; border-radius: 6px; border: none; color: #fff; cursor: pointer; transition: 0.2s; }
+    .btn-wa:hover { background: #15803d; }
+
+    .cv-body { padding: 32px 36px; }
+    section { margin-bottom: 28px; scroll-margin-top: 64px; }
+    section:last-child { margin-bottom: 0; }
+    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 1px; color: #0f172a; border-bottom: 2px solid #0f172a; padding-bottom: 4px; margin-bottom: 12px; }
+    .summary { font-size: 0.94rem; color: #334155; text-align: justify; }
+    .item { margin-bottom: 14px; }
+    .item-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .item-title { font-weight: 700; color: #0f172a; font-size: 0.96rem; }
+    .item-date { font-size: 0.86rem; color: #475569; font-weight: 600; }
+    .item-sub { font-size: 0.9rem; color: #1d4ed8; font-weight: 500; margin-bottom: 6px; }
+    ul { margin-left: 18px; font-size: 0.92rem; color: #334155; }
+    li { margin-bottom: 4px; }
+
+    .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-badge { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; padding: 4px 12px; border-radius: 4px; font-size: 0.86rem; font-weight: 500; }
+
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 8px; }
+    .cert-card { border: 1px solid #cbd5e1; border-radius: 4px; overflow: hidden; text-align: center; background: #f8fafc; text-decoration: none; color: inherit; }
+    .cert-card img { width: 100%; height: 130px; object-fit: cover; display: block; }
+    .cert-card span { display: block; padding: 6px 8px; font-size: 0.8rem; font-weight: 500; color: #334155; }
+
+    /* Form Kontak WhatsApp */
+    .contact-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 20px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; color: #0f172a; margin-bottom: 4px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.92rem; color: #1e293b; background: #ffffff; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #1d4ed8; }
+    .quick-links { margin-top: 12px; font-size: 0.88rem; color: #475569; text-align: center; }
+    .quick-links a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+
+    footer { text-align: center; padding: 18px; font-size: 0.85rem; color: #64748b; }
+
+    @media print {
+      nav, .cv-actions, #contact, footer { display: none; }
+      body { background: none; }
+      .cv-sheet { box-shadow: none; margin: 0; border-radius: 0; }
+    }
+    @media (max-width: 600px) {
+      .cv-sheet { margin: 0; border-radius: 0; }
+      .cv-header, .cv-body, .cv-actions { padding: 22px 20px; }
+      .cv-header { text-align: center; justify-content: center; }
+      .contact-list { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="brand">Hifza Aulia</a>
+      <div class="nav-links">
+        <a href="#profile">Profile</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#documents">Documents</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="cv-sheet" id="top">
+    <div class="cv-header">
+      <a href="profile.jpeg" target="_blank" title="Lihat foto ukuran penuh">
+        <img src="profile.jpeg" alt="Hifza Aulia" class="cv-photo" />
+      </a>
+      <div class="header-info">
+        <h1>Hifza Aulia</h1>
+        <div class="role">Broadcast Operator &amp; Announcer | Aspiring Cruise Ship Crew</div>
+        <div class="contact-list">
+          <span>Email: <a href="mailto:hifzaaulia625@gmail.com">hifzaaulia625@gmail.com</a></span>
+          <span>WA: <a href="https://wa.me/6282231216648" target="_blank">082231216648</a></span>
+          <span>IG: <a href="https://instagram.com/_1seeya" target="_blank">@_1seeya</a></span>
+          <span>Majenang, Cilacap, Indonesia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-actions">
+      <button onclick="window.print()" class="btn">Download / Print PDF</button>
+    </div>
+
+    <div class="cv-body">
+      <section id="profile">
+        <h2>Profile Summary</h2>
+        <p class="summary">
+          Dedicated, communicative, and adaptable young professional with experience as a Broadcast Operator and Announcer at STARATV GROUP. Trained in English communication at Basic English Course (BEC) Pare and certified in TV Presenter soft skills. Strong ability in public speaking, audience engagement, and working reliably within a team. Ready to contribute effectively in an international hospitality and cruise ship environment.
+        </p>
+      </section>
+
+      <section id="experience">
+        <h2>Work Experience</h2>
+        <div class="item">
+          <div class="item-header">
+            <div class="item-title">Broadcast Operator &amp; Announcer</div>
+            <div class="item-date">Feb 2025 – Dec 2026</div>
+          </div>
+          <div class="item-sub">STARATV GROUP</div>
+          <ul>
+            <li>Operated daily broadcast sessions efficiently while maintaining audio-visual quality and strict scheduling.</li>
+            <li>Delivered clear, engaging, and professional on-air communication to audiences.</li>
+            <li>Coordinated closely with the broadcast and production team to ensure smooth daily operations.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education &amp; Training</h2>
+        <div class="item">
+          <div class="item-header">
+            <div class="item-title">MA El Bayan Majenang</div>
+            <div class="item-date">Senior High School</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-header">
+            <div class="item-title">Basic English Course (BEC), Pare, Kediri</div>
+            <div class="item-date">JJA – SON 2024</div>
+          </div>
+          <ul>
+            <li>Completed English language program with Grade B (Certificate issued November 2024).</li>
+            <li>Participated in the English Practice Exam held at Borobudur Temple (October 2024).</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="item-header">
+            <div class="item-title">Pelatihan Soft Skill Presenter Acara Televisi — STARA TV GROUP</div>
+            <div class="item-date">Jul 2025 &amp; Apr 2026</div>
+          </div>
+          <ul>
+            <li>Attended presenter competency and soft-skill training sessions (25–26 July 2025 &amp; 27–30 April 2026).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <div class="skills-list">
+          <span class="skill-badge">Public Speaking</span>
+          <span class="skill-badge">English Communication</span>
+          <span class="skill-badge">Broadcast Operations</span>
+          <span class="skill-badge">Presenter Soft Skills</span>
+          <span class="skill-badge">Customer Engagement</span>
+          <span class="skill-badge">Teamwork</span>
+          <span class="skill-badge">Time Management</span>
+        </div>
+      </section>
+
+      <section id="documents">
+        <h2>Supporting Documents</h2>
+        <div class="cert-grid">
+          <a href="foto-kerja.jpeg" target="_blank" class="cert-card">
+            <img src="foto-kerja.jpeg" alt="Seminar Kompetensi Penyiar" />
+            <span>Seminar Kompetensi Penyiar (2026)</span>
+          </a>
+          <a href="sertifikat-pelatihan.jpeg" target="_blank" class="cert-card">
+            <img src="sertifikat-pelatihan.jpeg" alt="Sertifikat Pelatihan April 2026" />
+            <span>Sertifikat Presenter (Apr 2026)</span>
+          </a>
+          <a href="sertifikat-pelatihan1.jpeg" target="_blank" class="cert-card">
+            <img src="sertifikat-pelatihan1.jpeg" alt="Sertifikat Pelatihan Juli 2025" />
+            <span>Sertifikat Presenter (Jul 2025)</span>
+          </a>
+          <a href="certificate-BEC.jpeg" target="_blank" class="cert-card">
+            <img src="certificate-BEC.jpeg" alt="Sertifikat BEC" />
+            <span>BEC Certificate (Nov 2024)</span>
+          </a>
+          <a href="carter-participation.jpeg" target="_blank" class="cert-card">
+            <img src="carter-participation.jpeg" alt="Charter of Participation BEC" />
+            <span>English Practice Exam (Oct 2024)</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact Me (Direct to WhatsApp)</h2>
+        <div class="contact-box">
+          <form onsubmit="kirimKeWA(event)">
+            <div class="form-group">
+              <label for="senderName">Nama Lengkap</label>
+              <input type="text" id="senderName" placeholder="Masukkan nama Anda" required />
+            </div>
+            <div class="form-group">
+              <label for="senderCompany">Perusahaan / Instansi (Opsional)</label>
+              <input type="text" id="senderCompany" placeholder="Contoh: HRD / Manning Agency" />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Pesan</label>
+              <textarea id="senderMessage" rows="3" placeholder="Tulis pesan atau undangan wawancara di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn-wa">Kirim Pesan via WhatsApp</button>
+          </form>
+          <div class="quick-links">
+            Atau hubungi lewat:
+            <a href="mailto:hifzaaulia625@gmail.com">Email</a> &middot;
+            <a href="https://instagram.com/_1seeya" target="_blank">Instagram (@_1seeya)</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Hifza Aulia — Digital CV &amp; Portfolio
+  </footer>
+
+  <script>
+    function kirimKeWA(event) {
+      event.preventDefault();
+      var nama = document.getElementById('senderName').value.trim();
+      var instansi = document.getElementById('senderCompany').value.trim();
+      var pesan = document.getElementById('senderMessage').value.trim();
+
+      var nomorWA = '6282231216648';
+      var teks = 'Halo Hifza Aulia, saya ' + nama;
+      if (instansi !== '') {
+        teks += ' dari ' + instansi;
+      }
+      teks += '.\n\n' + pesan;
+
+      var url = 'https://wa.me/' + nomorWA + '?text=' + encodeURIComponent(teks);
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>
